@@ -1,28 +1,118 @@
+# Apil Maraseni
 
+<div align="center">
 
-# 💻 Tech Stack:
-![C](https://img.shields.io/badge/c-%2300599C.svg?style=for-the-badge&logo=c&logoColor=white) ![C++](https://img.shields.io/badge/c++-%2300599C.svg?style=for-the-badge&logo=c%2B%2B&logoColor=white) ![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54)
-# 📊 GitHub Stats:
-![](https://github-readme-stats.vercel.app/api?username=Apil-Maraseni&theme=dark&hide_border=false&include_all_commits=false&count_private=false)<br/>
-![](https://nirzak-streak-stats.vercel.app/?user=Apil-Maraseni&theme=dark&hide_border=false)<br/>
-![](https://github-readme-stats.vercel.app/api/top-langs/?username=Apil-Maraseni&theme=dark&hide_border=false&include_all_commits=false&count_private=false&layout=compact)
+### Computer Engineering Student | AI & Machine Learning Enthusiast
+
+*Exploring intelligent systems, building practical solutions, and learning through experimentation.*
+
+[![GitHub](https://img.shields.io/badge/GitHub-Apil--Maraseni-181717?style=flat-square&logo=github)](https://github.com/Apil-Maraseni)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=flat-square&logo=linkedin)](https://www.linkedin.com/in/apil-maraseni-06381a285/)
+[![Instagram](https://img.shields.io/badge/Instagram-Follow-E4405F?style=flat-square&logo=instagram&logoColor=white)](https://instagram.com/apil_maraseni)
+
+</div>
 
 ---
-[![](https://visitcount.itsvg.in/api?id=Apil-Maraseni&icon=0&color=0)](https://visitcount.itsvg.in)
 
-<!-- Proudly created with GPRM ( https://gprm.itsvg.in ) -->
-<h1 align="center">Hi 👋, I'm Apil Maraseni</h1>
-<h3 align="center">A passionate computer engineering student from Nepal</h3>
+## About Me
 
-- 🌱 I’m currently learning **Python, DSA etc**
+I'm a Computer Engineering student from Nepal interested in **Artificial Intelligence, Machine Learning, and intelligent systems**.
 
-- 📫 How to reach me **apilmaraseni@gmail.com**
+I enjoy translating theoretical concepts into practical applications, experimenting with different approaches, and understanding how things work under the hood.
 
-<h3 align="left">Connect with me:</h3>
-<p align="left">
-<a href="https://linkedin.com/in/apil-maraseni-06381a285" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/linked-in-alt.svg" alt="apil-maraseni-06381a285" height="30" width="40" /></a>
-<a href="https://instagram.com/apil_maraseni" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/instagram.svg" alt="apil_maraseni" height="30" width="40" /></a>
-</p>
+- Exploring Machine Learning and Reinforcement Learning.
+- Working with geospatial data and predictive modelling.
+- Building projects that combine engineering and intelligent systems.
+- Continuously improving my programming and problem-solving skills.
 
-<h3 align="left">Languages and Tools:</h3>
-<p align="left"> <a href="https://www.cprogramming.com/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/c/c-original.svg" alt="c" width="40" height="40"/> </a> <a href="https://www.w3schools.com/cpp/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/cplusplus/cplusplus-original.svg" alt="cplusplus" width="40" height="40"/> </a> <a href="https://www.python.org" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" alt="python" width="40" height="40"/> </a> </p>
+---
+
+## Tech Stack
+
+**Programming Languages**
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![C](https://img.shields.io/badge/C-A8B9CC?style=for-the-badge&logo=c&logoColor=black)
+![C++](https://img.shields.io/badge/C++-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)
+![MATLAB](https://img.shields.io/badge/MATLAB-0076A8?style=for-the-badge&logo=mathworks&logoColor=white)
+
+**Machine Learning & AI**
+
+![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)
+![Scikit Learn](https://img.shields.io/badge/Scikit--Learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
+![NumPy](https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white)
+![Pandas](https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
+![Gymnasium](https://img.shields.io/badge/Gymnasium-0081A5?style=for-the-badge)
+![Optuna](https://img.shields.io/badge/Optuna-5C4EE5?style=for-the-badge)
+
+**Tools & Technologies**
+
+![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
+![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
+![QGIS](https://img.shields.io/badge/QGIS-589632?style=for-the-badge&logo=qgis&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+
+---
+
+## Featured Projects
+
+### 1. Autonomous Lunar Lander using Reinforcement Learning
+
+An autonomous agent trained to land a lunar module using Proximal Policy Optimization (PPO).
+
+- Implemented PPO using Stable-Baselines3 and Gymnasium.
+- Experimented with hyperparameter tuning using Optuna.
+- Implemented potential-based reward shaping.
+- Evaluated baseline, tuned, and reward-shaped models over 100 episodes.
+
+**Result:** Reward-shaped model achieved an average evaluation reward of 235.02 compared with 129.47 for the baseline.
+
+[View Repository](https://github.com/Apil-Maraseni/Lunar-Lander-RL)
+
+### 2. Landslide Susceptibility Mapping using Machine Learning
+
+A geospatial machine learning project focused on identifying landslide-prone areas in Ilam, Nepal.
+
+- Applied Random Forest and XGBoost models.
+- Worked with terrain and environmental factors.
+- Used QGIS for geospatial analysis and visualization.
+- Evaluated model performance using ROC-AUC and validation data.
+
+[View Repository](https://github.com/Apil-Maraseni/landproj-ioe)
+
+---
+
+## GitHub Statistics
+
+<div align="center">
+
+<img height="165" src="https://github-readme-stats.vercel.app/api?username=Apil-Maraseni&show_icons=true&theme=tokyonight&hide_border=true&rank_icon=github" alt="Apil's GitHub Stats" />
+
+<img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Apil-Maraseni&layout=compact&theme=tokyonight&hide_border=true" alt="Most Used Languages" />
+
+<img width="70%" src="https://streak-stats.demolab.com?user=Apil-Maraseni&theme=tokyonight&hide_border=true" alt="GitHub Streak" />
+
+</div>
+
+---
+
+## Connect With Me
+
+I'm always interested in connecting with people working on technology, AI, and engineering.
+
+- **Email:** [apilmaraseni@gmail.com](mailto:apilmaraseni@gmail.com)
+- **LinkedIn:** [Apil Maraseni](https://www.linkedin.com/in/apil-maraseni-06381a285/)
+- **GitHub:** [@Apil-Maraseni](https://github.com/Apil-Maraseni)
+- **Instagram:** [@apil_maraseni](https://instagram.com/apil_maraseni)
+
+---
+
+<div align="center">
+
+*Building, experimenting, and learning — one project at a time.*
+
+![Profile Views](https://komarev.com/ghpvc/?username=Apil-Maraseni&style=flat-square&color=5eead4)
+
+</div>
