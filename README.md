@@ -20,9 +20,9 @@ I'm a Computer Engineering student from Nepal interested in **Artificial Intelli
 
 I enjoy translating theoretical concepts into practical applications, experimenting with different approaches, and understanding how things work under the hood.
 
-- Exploring Machine Learning and Reinforcement Learning.
+- Exploring Machine Learning, Reinforcement Learning, and Generative AI.
 - Working with geospatial data and predictive modelling.
-- Building projects that combine engineering and intelligent systems.
+- Building AI-powered applications and intelligent systems.
 - Continuously improving my programming and problem-solving skills.
 
 ---
@@ -30,6 +30,7 @@ I enjoy translating theoretical concepts into practical applications, experiment
 ## Tech Stack
 
 ### Programming Languages
+
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![C](https://img.shields.io/badge/C-A8B9CC?style=for-the-badge&logo=c&logoColor=black)
 ![C++](https://img.shields.io/badge/C++-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)
@@ -38,29 +39,49 @@ I enjoy translating theoretical concepts into practical applications, experiment
 ![SQL](https://img.shields.io/badge/SQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
 
 ### AI / Machine Learning & Data Science
-![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)
+
 ![Scikit-learn](https://img.shields.io/badge/Scikit--learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
 ![NumPy](https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white)
 ![Pandas](https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
 ![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C?style=for-the-badge&logo=plotly&logoColor=white)
-![Gymnasium](https://img.shields.io/badge/Gymnasium-0081A5?style=for-the-badge&logoColor=white)
-![Stable Baselines3](https://img.shields.io/badge/Stable--Baselines3-2C3E50?style=for-the-badge&logoColor=white)
-![Optuna](https://img.shields.io/badge/Optuna-4B8BBE?style=for-the-badge&logoColor=white)
+![Gymnasium](https://img.shields.io/badge/Gymnasium-0081A5?style=for-the-badge)
+![Stable Baselines3](https://img.shields.io/badge/Stable--Baselines3-2C3E50?style=for-the-badge)
+![Optuna](https://img.shields.io/badge/Optuna-4B8BBE?style=for-the-badge)
+![Sentence Transformers](https://img.shields.io/badge/Sentence--Transformers-4B8BBE?style=for-the-badge)
 
-### Tools & Technologies
-![Anaconda](https://img.shields.io/badge/Anaconda-44A833?style=for-the-badge&logo=anaconda&logoColor=white)
-![QGIS](https://img.shields.io/badge/QGIS-589632?style=for-the-badge&logo=qgis&logoColor=white)
+### Development Tools & Technologies
+
+![Python](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+![Google Gemini](https://img.shields.io/badge/Google%20Gemini-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white)
 ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
 ![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
 ![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![Anaconda](https://img.shields.io/badge/Anaconda-44A833?style=for-the-badge&logo=anaconda&logoColor=white)
+![QGIS](https://img.shields.io/badge/QGIS-589632?style=for-the-badge&logo=qgis&logoColor=white)
 ![LaTeX](https://img.shields.io/badge/LaTeX-008080?style=for-the-badge&logo=latex&logoColor=white)
-![Markdown](https://img.shields.io/badge/Markdown-000000?style=for-the-badge&logo=markdown&logoColor=white)
+
+---
 
 ## Featured Projects
 
-### 1. Autonomous Lunar Lander using Reinforcement Learning
+### 1. DocuMind — AI-Powered Document Assistant
+
+An AI-powered PDF question-answering application that combines Retrieval-Augmented Generation (RAG) with hybrid information retrieval to provide context-aware answers with source references.
+
+- Built a PDF processing and text chunking pipeline using PyMuPDF.
+- Implemented semantic search using Sentence Transformers.
+- Combined BM25 and dense retrieval using Reciprocal Rank Fusion.
+- Integrated query expansion and cross-encoder reranking.
+- Used Google Gemini for context-grounded answer generation.
+- Developed a React frontend and FastAPI backend.
+
+**Technologies:** Python, FastAPI, React, Sentence Transformers, BM25, RAG, Google Gemini.
+
+[View Repository](https://github.com/Apil-Maraseni/DocuMind)
+
+### 2. Autonomous Lunar Lander using Reinforcement Learning
 
 An autonomous agent trained to land a lunar module using Proximal Policy Optimization (PPO).
 
@@ -69,18 +90,21 @@ An autonomous agent trained to land a lunar module using Proximal Policy Optimiz
 - Implemented potential-based reward shaping.
 - Evaluated baseline, tuned, and reward-shaped models over 100 episodes.
 
-**Result:** Reward-shaped model achieved an average evaluation reward of 235.02 compared with 129.47 for the baseline.
+**Result:** The reward-shaped model achieved an average evaluation reward of 235.02 over 100 episodes, with positive rewards in 99 out of 100 evaluations.
 
 [View Repository](https://github.com/Apil-Maraseni/Lunar-Lander-RL)
 
-### 2. Landslide Susceptibility Mapping using Machine Learning
+### 3. Landslide Susceptibility Mapping using Machine Learning
 
 A geospatial machine learning project focused on identifying landslide-prone areas in Ilam, Nepal.
 
-- Applied Random Forest and XGBoost models.
-- Worked with terrain and environmental factors.
-- Used QGIS for geospatial analysis and visualization.
-- Evaluated model performance using ROC-AUC and validation data.
+- Developed Random Forest and XGBoost models.
+- Worked with terrain and environmental conditioning factors.
+- Performed hyperparameter tuning and model evaluation.
+- Used SHAP for model interpretation.
+- Generated landslide susceptibility maps with five susceptibility classes.
+
+**Result:** XGBoost achieved a validation ROC-AUC of approximately 0.935.
 
 [View Repository](https://github.com/Apil-Maraseni/landproj-ioe)
 
@@ -102,7 +126,7 @@ A geospatial machine learning project focused on identifying landslide-prone are
 
 ## Connect With Me
 
-I'm always interested in connecting with people working on technology, AI, and engineering.
+I'm interested in connecting with people working on technology, AI, and engineering.
 
 - **Email:** [apilmaraseni@gmail.com](mailto:apilmaraseni@gmail.com)
 - **LinkedIn:** [Apil Maraseni](https://www.linkedin.com/in/apil-maraseni-06381a285/)
