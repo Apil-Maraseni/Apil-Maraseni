@@ -118,8 +118,7 @@ A geospatial machine learning project focused on identifying landslide-prone are
 
 <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Apil-Maraseni&layout=compact&theme=tokyonight&hide_border=true" alt="Most Used Languages" />
 
-<img width="70%" src=https://streak-stats.demolab.com?user=Apil-Maraseni&theme=tokyonight&hide_border=true&v=2 alt="GitHub Streak" />
-
+<img width="70%" src="https://streak-stats.demolab.com?user=Apil-Maraseni&theme=tokyonight&hide_border=true&v=2" alt="GitHub Streak" />
 </div>
 
 ---
