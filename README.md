@@ -136,8 +136,10 @@ I'm interested in connecting with people working on technology, AI, and engineer
 
 <div align="center">
 
-*Building, experimenting, and learning — one project at a time.*
+<em>Building, experimenting, and learning — one project at a time.</em>
 
-![Profile Views](https://komarev.com/ghpvc/?username=Apil-Maraseni&style=flat-square&color=5eead4)
+<br><br>
+
+<img src="https://komarev.com/ghpvc/?username=Apil-Maraseni&label=Profile+Views&color=5eead4&style=flat-square&v=2" alt="Profile Views" />
 
 </div>
