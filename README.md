@@ -114,7 +114,7 @@ A geospatial machine learning project focused on identifying landslide-prone are
 
 <div align="center">
 
-<img width="54.6%" src="./profile/stats.svg?v=all-time-2" alt="All-time contributions, current streak and longest streak" />
+<img width="54.6%" src="./profile/all-time.svg" alt="All-time contributions, current streak and longest streak" />
 <img width="42%" src="./profile/top-langs.svg" alt="Most used languages" />
 
 </div>
