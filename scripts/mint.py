@@ -9,10 +9,7 @@ from urllib.request import Request, urlopen
 QUERY = """
 query($login:String!, $cursor:String, $first:Boolean!) {
  user(login:$login) {
-  contributionsCollection @include(if:$first) {
-   totalCommitContributions totalPullRequestContributions
-   contributionCalendar { totalContributions weeks { contributionDays { date contributionCount } } }
-  }
+  contributionsCollection @include(if:$first) { contributionYears }
   repositories(first:30, after:$cursor, ownerAffiliations:[OWNER], privacy:PUBLIC, isFork:false) {
    pageInfo { hasNextPage endCursor }
    nodes { stargazerCount languages(first:100, orderBy:{field:SIZE,direction:DESC}) {
@@ -23,34 +20,71 @@ query($login:String!, $cursor:String, $first:Boolean!) {
 }
 """
 
-def streak(days, today):
-    day = min(today, max(days))
-    if not days[day]:
-        day -= timedelta(days=1)
-    n = 0
-    while days.get(day, 0):
-        n += 1
-        day -= timedelta(days=1)
-    return str(n) + ('+' if n and day < min(days) else '')
+YEAR_QUERY = """
+query($login:String!, $start:DateTime!, $end:DateTime!) {
+ user(login:$login) {
+  contributionsCollection(from:$start,to:$end) {
+   totalCommitContributions totalPullRequestContributions
+   contributionCalendar { totalContributions weeks { contributionDays { date contributionCount } } }
+  }
+ }
+}
+"""
+
+def query(document, **variables):
+    variables['login'] = os.environ['GITHUB_REPOSITORY_OWNER']
+    req = Request('https://api.github.com/graphql',
+                  data=json.dumps(dict(query=document, variables=variables)).encode(),
+                  headers={'Authorization':'Bearer '+os.environ['GITHUB_TOKEN'],
+                           'Content-Type':'application/json','User-Agent':'mint-profile'})
+    with urlopen(req, timeout=45) as response:
+        result = json.load(response)
+    if result.get('errors'):
+        raise RuntimeError(result['errors'])
+    return result['data']['user']
+
+def streaks(days, today):
+    previous = None
+    run = longest = 0
+    for day in sorted(days):
+        if day > today or not days[day]:
+            continue
+        run = run + 1 if previous and (day - previous).days == 1 else 1
+        longest = max(longest, run)
+        previous = day
+    current = run if previous and (today - previous).days <= 1 else 0
+    return current, longest
+
+def history(years, today):
+    days = {}
+    total = commits = prs = 0
+    for year in sorted(set(years) | {today.year}):
+        if year > today.year:
+            continue
+        last = min(today, date(year, 12, 31))
+        activity = query(YEAR_QUERY, start=f'{year}-01-01T00:00:00Z',
+                         end=f'{last}T23:59:59Z')['contributionsCollection']
+        cal = activity['contributionCalendar']
+        for week in cal['weeks']:
+            for item in week['contributionDays']:
+                day = date.fromisoformat(item['date'])
+                if day.year == year and day <= last:
+                    days[day] = item['contributionCount']
+        print(f"{year} contributions: {cal['totalContributions']}")
+        total += cal['totalContributions']
+        commits += activity['totalCommitContributions']
+        prs += activity['totalPullRequestContributions']
+    if sum(days.values()) != total:
+        raise ValueError('Daily and yearly contribution totals disagree')
+    return total, *streaks(days, today), commits, prs
 
 def fetch():
     cursor, stars, langs = None, 0, Counter()
     while True:
-        args = dict(login=os.environ['GITHUB_REPOSITORY_OWNER'], cursor=cursor, first=cursor is None)
-        req = Request('https://api.github.com/graphql',
-                      data=json.dumps(dict(query=QUERY, variables=args)).encode(),
-                      headers={'Authorization':'Bearer '+os.environ['GITHUB_TOKEN'],
-                               'Content-Type':'application/json','User-Agent':'mint-profile'})
-        with urlopen(req, timeout=45) as response:
-            result = json.load(response)
-        if result.get('errors'):
-            raise RuntimeError(result['errors'])
-        user = result['data']['user']
+        user = query(QUERY, cursor=cursor, first=cursor is None)
         if cursor is None:
-            activity = user['contributionsCollection']
-            cal = activity['contributionCalendar']
-            days = {date.fromisoformat(d['date']):d['contributionCount']
-                    for w in cal['weeks'] for d in w['contributionDays']}
+            stats = history(user['contributionsCollection']['contributionYears'],
+                            datetime.now(timezone.utc).date())
         repos = user['repositories']
         for repo in repos['nodes']:
             stars += repo['stargazerCount']
@@ -61,8 +95,7 @@ def fetch():
         if not repos['pageInfo']['hasNextPage']:
             break
         cursor = repos['pageInfo']['endCursor']
-    return (cal['totalContributions'], streak(days,datetime.now(timezone.utc).date()),
-            activity['totalCommitContributions'],activity['totalPullRequestContributions'],stars,langs)
+    return (*stats, stars, langs)
 
 mint, white, gray = '#5eead4','#effafa','#a4b8c0'
 def label(x,y,value,size,color=white,anchor='start',weight=600):
@@ -77,10 +110,12 @@ def card(width,title,body):
 <rect x="1" y="1" width="{width-2}" height="248" rx="20" fill="#101c21" stroke="#284347" stroke-width="2"/>
 {body}</svg>"""
 
-def render(total,run,commits,prs,stars,langs):
-    a = label(26,36,'Contributions',18,gray)+label(24,100,f'{total:,}',56)
-    a += label(494,37,'Current streak',17,gray,'end')
-    a += label(494,91,run+(' day' if run=='1' else ' days'),32,mint,'end')
+def render(total,run,longest,commits,prs,stars,langs):
+    a = label(26,37,'All-time contributions',16,gray)
+    a += label(24,98,f'{total:,}',48 if total < 100000 else 36)
+    for x, title, value in [(286,'Current streak',run),(435,'Longest streak',longest)]:
+        a += label(x,37,title,16,gray,'middle')
+        a += label(x,89,f"{value} day{'s' if value != 1 else ''}",29 if value < 100 else 24,mint,'middle')
     for j in range(16):
         points=[]
         for x in range(0,469,3):
@@ -108,11 +143,11 @@ def render(total,run,commits,prs,stars,langs):
         b+=f'<circle cx="31" cy="{y-6}" r="5" fill="{color}"/>'
         b+=label(48,y,name if len(name)<=23 else name[:22]+'…',17)
         b+=label(374,y,f'{share:.1%}' if share>=.0005 else '<0.1%',17,white,'end')
-    return card(520,'GitHub activity over the past year and public repository stars',a),card(400,'Languages by bytes in public non-fork repositories',b)
+    return card(520,'All-time GitHub contributions, current and longest streaks, and public repository stars',a),card(400,'Languages by bytes in public non-fork repositories',b)
 
 if __name__=='__main__':
     demo = '--demo' in sys.argv
-    data = (1284,'18',846,42,63,Counter(Python=54,JavaScript=26,**{'C++':12,'Other':8})) if demo else fetch()
+    data = (1284,18,36,846,42,63,Counter(Python=54,JavaScript=26,**{'C++':12,'Other':8})) if demo else fetch()
     out=Path('demo' if demo else 'profile')
     out.mkdir(exist_ok=True)
     for name,svg in zip(['stats','top-langs'],render(*data)):
