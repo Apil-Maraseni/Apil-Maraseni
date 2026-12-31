@@ -114,11 +114,8 @@ A geospatial machine learning project focused on identifying landslide-prone are
 
 <div align="center">
 
-<img height="165" src="./profile/stats.svg" alt="Apil's GitHub Stats" />
-
-<img height="165" src="./profile/top-langs.svg" alt="Most Used Languages" />
-
-<img width="70%" src="https://streak-stats.demolab.com?user=Apil-Maraseni&theme=tokyonight&hide_border=true&v=2" alt="GitHub Streak" />
+<img width="54.6%" src="./profile/stats.svg" alt="GitHub contributions and current streak" />
+<img width="42%" src="./profile/top-langs.svg" alt="Most used languages" />
 
 </div>
 
